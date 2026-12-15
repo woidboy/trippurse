@@ -1,0 +1,219 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TripPurseWindow: Adw.ApplicationWindow {
+  title: _("Trip Purse");
+  width-request: 360;
+  height-request: 294;
+
+  Adw.Breakpoint {
+    condition ("max-width: 860sp")
+
+    setters {
+      header.title-widget: narrow_title;
+      switcher_bar.reveal: true;
+    }
+  }
+
+  Adw.Breakpoint {
+    condition ("max-width: 640sp")
+
+    setters {
+      split_view.collapsed: true;
+      header.title-widget: narrow_title;
+      switcher_bar.reveal: true;
+    }
+  }
+
+  content: Adw.ToastOverlay toasts {
+    Adw.NavigationSplitView split_view {
+      min-sidebar-width: 220;
+      max-sidebar-width: 300;
+
+      sidebar: Adw.NavigationPage {
+        title: _("Trips");
+        tag: "trips";
+
+        Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            [start]
+            Gtk.Button {
+              icon-name: "list-add-symbolic";
+              tooltip-text: _("New Trip");
+              action-name: "win.new-trip";
+            }
+
+            [end]
+            Gtk.MenuButton {
+              icon-name: "open-menu-symbolic";
+              tooltip-text: _("Main Menu");
+              menu-model: main_menu;
+              primary: true;
+            }
+          }
+
+          content: Gtk.Stack trips_stack {
+            Gtk.StackPage {
+              name: "empty";
+
+              child: Adw.StatusPage {
+                icon-name: "io.github.woidboy.TripPurse-symbolic";
+                title: _("No Trips Yet");
+                description: _("Create a trip to start sharing expenses");
+
+                styles [
+                  "compact",
+                ]
+
+                child: Gtk.Button {
+                  label: _("New Trip");
+                  halign: center;
+                  action-name: "win.new-trip";
+
+                  styles [
+                    "pill",
+                    "suggested-action",
+                  ]
+                };
+              };
+            }
+
+            Gtk.StackPage {
+              name: "list";
+
+              child: Gtk.ScrolledWindow {
+                hscrollbar-policy: never;
+
+                Gtk.ListBox trips_list {
+                  selection-mode: single;
+                  row-activated => $on_trip_activated();
+
+                  styles [
+                    "navigation-sidebar",
+                  ]
+                }
+              };
+            }
+          };
+        }
+      };
+
+      content: Adw.NavigationPage trip_page {
+        title: _("Trip");
+        tag: "trip";
+
+        Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar header {
+            title-widget: Adw.ViewSwitcher wide_switcher {
+              stack: views;
+              policy: wide;
+            };
+
+            [start]
+            Gtk.Button {
+              icon-name: "list-add-symbolic";
+              tooltip-text: _("Add Expense");
+              action-name: "win.add-expense";
+            }
+
+            [end]
+            Gtk.MenuButton trip_menu_button {
+              icon-name: "view-more-symbolic";
+              tooltip-text: _("Trip Menu");
+              menu-model: trip_menu;
+            }
+          }
+
+          content: Adw.ViewStack views {
+            Adw.ViewStackPage {
+              name: "expenses";
+              title: _("Expenses");
+              icon-name: "tp-receipt-symbolic";
+
+              child: Gtk.Stack expenses_stack {
+                Gtk.StackPage {
+                  name: "empty";
+
+                  child: Adw.StatusPage {
+                    icon-name: "tp-receipt-symbolic";
+                    title: _("No Expenses Yet");
+                    description: _("Add what someone paid for, and who it was for");
+
+                    child: Gtk.Button {
+                      label: _("Add Expense");
+                      halign: center;
+                      action-name: "win.add-expense";
+
+                      styles [
+                        "pill",
+                        "suggested-action",
+                      ]
+                    };
+                  };
+                }
+
+                Gtk.StackPage {
+                  name: "list";
+
+                  child: Adw.PreferencesPage expenses_page {};
+                }
+              };
+            }
+
+            Adw.ViewStackPage {
+              name: "balances";
+              title: _("Balances");
+              icon-name: "tp-balance-symbolic";
+
+              child: Adw.PreferencesPage balances_page {};
+            }
+
+            Adw.ViewStackPage {
+              name: "settle";
+              title: _("Settle Up");
+              icon-name: "tp-settle-symbolic";
+
+              child: Adw.PreferencesPage settle_page {};
+            }
+          };
+
+          [bottom]
+          Adw.ViewSwitcherBar switcher_bar {
+            stack: views;
+          }
+        }
+      };
+    }
+  };
+}
+
+Adw.WindowTitle narrow_title {}
+
+menu main_menu {
+  section {
+    item (_("_Import Trip…"), "win.import-trip")
+  }
+
+  section {
+    item (_("_Keyboard Shortcuts"), "app.shortcuts")
+    item (_("_About Trip Purse"), "app.about")
+  }
+}
+
+menu trip_menu {
+  section {
+    item (_("_Edit Trip and People…"), "win.edit-trip")
+  }
+
+  section {
+    item (_("Save Summary as _PDF…"), "win.export-pdf")
+    item (_("Save Expenses as _CSV…"), "win.export-csv")
+    item (_("_Share Trip File…"), "win.export-trip")
+  }
+
+  section {
+    item (_("_Delete Trip…"), "win.delete-trip")
+  }
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Trip Purse
+Comment=Share expenses on a trip and settle up
+Exec=trip-purse
+Icon=io.github.woidboy.TripPurse
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Office;Finance;
+Keywords=travel;vacation;holiday;expenses;split;money;currency;
+StartupNotify=true
+X-Purism-FormFactor=Workstation;Mobile;

@@ -1,0 +1,54 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $PaymentDialog: Adw.Dialog {
+  title: _("Record Repayment");
+  content-width: 420;
+  default-widget: save_button;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
+
+      [start]
+      Gtk.Button {
+        label: _("_Cancel");
+        use-underline: true;
+        clicked => $on_cancel();
+      }
+
+      [end]
+      Gtk.Button save_button {
+        label: _("_Save");
+        use-underline: true;
+        clicked => $on_save();
+
+        styles [
+          "suggested-action",
+        ]
+      }
+    }
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.ComboRow sender_row {
+          title: _("From");
+          notify::selected => $on_changed();
+        }
+
+        Adw.ComboRow receiver_row {
+          title: _("To");
+          notify::selected => $on_changed();
+        }
+
+        Adw.EntryRow amount_row {
+          input-purpose: number;
+          activates-default: true;
+          changed => $on_changed();
+        }
+      }
+    };
+  }
+}

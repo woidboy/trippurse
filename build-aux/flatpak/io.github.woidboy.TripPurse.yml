@@ -1,0 +1,31 @@
+id: io.github.woidboy.TripPurse
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: trip-purse
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Reference exchange rates from the European Central Bank
+  - --share=network
+
+modules:
+  # Only needed while building
+  - name: blueprint-compiler
+    buildsystem: meson
+    cleanup:
+      - '*'
+    sources:
+      - type: git
+        url: https://gitlab.gnome.org/GNOME/blueprint-compiler.git
+        tag: v0.20.4
+        commit: 31b62c24a72c1670d2d93dcdf2d130f1ae12778e
+
+  - name: trip-purse
+    buildsystem: meson
+    sources:
+      - type: dir
+        path: ../..

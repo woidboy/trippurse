@@ -1,0 +1,170 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ExpenseDialog: Adw.Dialog {
+  content-width: 480;
+  content-height: 760;
+  default-widget: save_button;
+  focus-widget: amount_row;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
+
+      [start]
+      Gtk.Button {
+        label: _("_Cancel");
+        use-underline: true;
+        clicked => $on_cancel();
+      }
+
+      [end]
+      Gtk.Button save_button {
+        label: _("_Save");
+        use-underline: true;
+        clicked => $on_save();
+
+        styles [
+          "suggested-action",
+        ]
+      }
+    }
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.EntryRow amount_row {
+          title: _("Amount");
+          input-purpose: number;
+          activates-default: true;
+          changed => $on_amount_changed();
+        }
+
+        Adw.ComboRow currency_row {
+          title: _("Currency");
+          notify::selected => $on_currency_changed();
+        }
+
+        Adw.EntryRow rate_row {
+          visible: false;
+          input-purpose: number;
+          changed => $on_rate_changed();
+        }
+
+        Adw.EntryRow converted_row {
+          visible: false;
+          input-purpose: number;
+          changed => $on_converted_changed();
+        }
+      }
+
+      Adw.PreferencesGroup rate_group {
+        visible: false;
+
+        Gtk.Label rate_label {
+          wrap: true;
+          xalign: 0;
+
+          styles [
+            "caption",
+            "dimmed",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup {
+        Adw.EntryRow title_row {
+          title: _("What For (optional)");
+          activates-default: true;
+        }
+
+        Adw.ComboRow category_row {
+          title: _("Category");
+          notify::selected => $on_category_changed();
+        }
+
+        Adw.ComboRow payer_row {
+          title: _("Paid By");
+        }
+
+        Adw.ActionRow {
+          title: _("Date");
+          activatable-widget: date_button;
+
+          [suffix]
+          Gtk.MenuButton date_button {
+            valign: center;
+
+            styles [
+              "flat",
+            ]
+
+            popover: Gtk.Popover date_popover {
+              Gtk.Calendar calendar {
+                notify::date => $on_date_changed();
+              }
+            };
+          }
+        }
+
+        Adw.EntryRow note_row {
+          title: _("Note (optional)");
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Split");
+
+        Adw.ToggleGroup mode_group {
+          homogeneous: true;
+          notify::active-name => $on_mode_changed();
+
+          Adw.Toggle {
+            name: "equal";
+            label: _("Equal");
+          }
+
+          Adw.Toggle {
+            name: "shares";
+            label: _("Ratio");
+          }
+
+          Adw.Toggle {
+            name: "percent";
+            label: _("Percent");
+          }
+
+          Adw.Toggle {
+            name: "exact";
+            label: _("Exact");
+          }
+        }
+      }
+
+      Adw.PreferencesGroup split_group {}
+
+      Adw.PreferencesGroup {
+        Gtk.Label status_label {
+          wrap: true;
+          justify: center;
+          accessible-role: status;
+        }
+      }
+
+      Adw.PreferencesGroup delete_group {
+        visible: false;
+
+        Adw.ButtonRow {
+          title: _("_Delete Expense");
+          use-underline: true;
+          activated => $on_delete();
+
+          styles [
+            "destructive-action",
+          ]
+        }
+      }
+    };
+  }
+}

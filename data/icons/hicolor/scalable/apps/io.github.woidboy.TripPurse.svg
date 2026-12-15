@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- handle -->
+<path d="M47 34v-9a9 9 0 0 1 9-9h16a9 9 0 0 1 9 9v9" fill="none" stroke="#57321a" stroke-width="8"/>
+<!-- case -->
+<rect x="12" y="34" width="104" height="82" rx="12" fill="#7a4a26"/>
+<rect x="12" y="30" width="104" height="82" rx="12" fill="#b07843"/>
+<!-- straps and buckles -->
+<path d="M28 30h11v86H28zM89 30h11v86H89z" fill="#57321a"/>
+<path d="M26 46h15v12H26zM87 46h15v12H87z" fill="#e0b95c"/>
+<!-- coin, divided into shares -->
+<circle cx="64" cy="75" r="19" fill="#a56a00"/>
+<circle cx="64" cy="72" r="19" fill="#f8d45c"/>
+<path d="M64 72V53M64 72l16.450 9.500M64 72l-16.450 9.500" stroke="#a56a00" stroke-width="3" fill="none"/>
+</svg>

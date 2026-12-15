@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/woidboy/TripPurse">
+    <file preprocess="xml-stripblanks" alias="ui/window.ui">window.ui</file>
+    <file preprocess="xml-stripblanks" alias="ui/trip_dialog.ui">trip_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="ui/expense_dialog.ui">expense_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="ui/payment_dialog.ui">payment_dialog.ui</file>
+    <file preprocess="xml-stripblanks" alias="shortcuts-dialog.ui">shortcuts-dialog.ui</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-activities-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-balance-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-drinks-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-food-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-groceries-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-lodging-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-other-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-receipt-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-settle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-shopping-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/tp-transport-symbolic.svg</file>
+  </gresource>
+</gresources>

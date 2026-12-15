@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="io.github.woidboy.TripPurse" path="/io/github/woidboy/TripPurse/">
+    <key name="width" type="i"><default>900</default></key>
+    <key name="height" type="i"><default>680</default></key>
+    <key name="maximized" type="b"><default>false</default></key>
+    <key name="last-trip" type="x"><default>0</default></key>
+    <key name="currency" type="s">
+      <default>'EUR'</default>
+      <summary>Main currency suggested for a new trip</summary>
+    </key>
+  </schema>
+</schemalist>

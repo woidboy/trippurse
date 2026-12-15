@@ -1,0 +1,23 @@
+#!@PYTHON@
+import gettext
+import locale
+import os
+import sys
+
+sys.path.insert(1, "@pkgdatadir@")
+localedir = "@localedir@"
+try:
+    locale.bindtextdomain("trip-purse", localedir)
+    locale.textdomain("trip-purse")
+except AttributeError:
+    pass
+gettext.bindtextdomain("trip-purse", localedir)
+gettext.textdomain("trip-purse")
+
+from gi.repository import Gio  # noqa: E402
+
+Gio.Resource.load(os.path.join("@pkgdatadir@", "trippurse.gresource"))._register()
+
+from trippurse import main  # noqa: E402
+
+sys.exit(main.main("@VERSION@", sys.argv))

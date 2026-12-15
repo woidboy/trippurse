@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.woidboy.TripPurse</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Trip Purse</name>
+  <summary>Share expenses on a trip and settle up</summary>
+  <developer id="io.github.woidboy">
+    <name>woidboy</name>
+  </developer>
+  <description>
+    <p>Keep track of who paid for what when you travel as a group, and find out who owes whom at the end.</p>
+    <ul>
+      <li>Enter expenses in any currency, with the exchange rate saved for each one</li>
+      <li>Split equally, by ratio, by percentage or by exact amounts</li>
+      <li>Include only the people who took part</li>
+      <li>Give people who usually consume less a smaller ratio</li>
+      <li>Settle up with as few payments as possible</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.woidboy.TripPurse.desktop</launchable>
+  <url type="homepage">https://github.com/woidboy/trippurse</url>
+  <url type="bugtracker">https://github.com/woidboy/trippurse/issues</url>
+  <url type="vcs-browser">https://github.com/woidboy/trippurse</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/woidboy/trippurse/main/data/screenshots/expenses.png</image>
+      <caption>Expenses of a trip</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/woidboy/trippurse/main/data/screenshots/phone-split.png</image>
+      <caption>Splitting an expense on a phone</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/woidboy/trippurse/main/data/screenshots/phone-balances.png</image>
+      <caption>Who gets money back and who owes</caption>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>trip-purse</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-12-15">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

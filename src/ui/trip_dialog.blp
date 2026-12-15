@@ -1,0 +1,71 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $TripDialog: Adw.Dialog {
+  content-width: 480;
+  content-height: 680;
+  default-widget: save_button;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
+
+      [start]
+      Gtk.Button {
+        label: _("_Cancel");
+        use-underline: true;
+        clicked => $on_cancel();
+      }
+
+      [end]
+      Gtk.Button save_button {
+        label: _("_Save");
+        use-underline: true;
+        clicked => $on_save();
+
+        styles [
+          "suggested-action",
+        ]
+      }
+    }
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.EntryRow name_row {
+          title: _("Trip Name");
+          activates-default: true;
+          changed => $on_changed();
+        }
+
+        Adw.ComboRow currency_row {
+          title: _("Main Currency");
+          subtitle: _("Used for balances and settling up");
+        }
+      }
+
+      Adw.PreferencesGroup people_group {
+        title: _("People");
+        description: _("The number is each person’s ratio. Leave it at 1, or use 0.5 for someone who usually consumes half as much.");
+
+        Adw.ButtonRow {
+          title: _("_Add Person");
+          use-underline: true;
+          start-icon-name: "list-add-symbolic";
+          activated => $on_add_person();
+        }
+      }
+
+      Adw.PreferencesGroup categories_group {
+        title: _("Where Ratios Apply");
+        description: _("Other categories are split equally");
+
+        Adw.SwitchRow all_categories_row {
+          title: _("All Categories");
+          active: true;
+        }
+      }
+    };
+  }
+}

@@ -1,0 +1,14 @@
+data/io.github.woidboy.TripPurse.desktop.in
+data/io.github.woidboy.TripPurse.metainfo.xml.in
+src/expense_dialog.py
+src/main.py
+src/payment_dialog.py
+src/report.py
+src/trip_dialog.py
+src/ui/expense_dialog.blp
+src/ui/payment_dialog.blp
+src/ui/shortcuts-dialog.blp
+src/ui/trip_dialog.blp
+src/ui/window.blp
+src/widgets.py
+src/window.py

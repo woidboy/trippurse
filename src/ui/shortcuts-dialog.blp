@@ -1,0 +1,37 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.ShortcutsDialog shortcuts_dialog {
+  Adw.ShortcutsSection {
+    title: _("Trips");
+
+    Adw.ShortcutsItem {
+      title: _("New Trip");
+      action-name: "win.new-trip";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Add Expense");
+      action-name: "win.add-expense";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Edit Trip and People");
+      action-name: "win.edit-trip";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("General");
+
+    Adw.ShortcutsItem {
+      title: _("Keyboard Shortcuts");
+      action-name: "app.shortcuts";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Quit");
+      action-name: "app.quit";
+    }
+  }
+}
